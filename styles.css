@@ -760,6 +760,134 @@ input[type="range"] {
   border-bottom: 0;
 }
 
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.module-card {
+  display: grid;
+  min-height: 260px;
+  align-content: space-between;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.module-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.module-card span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7f3ec;
+  color: var(--forest);
+  font-weight: 900;
+}
+
+.module-card h2 {
+  font-size: 1.35rem;
+}
+
+.module-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.esg-module {
+  border-top: 5px solid var(--leaf);
+}
+
+.savings-module {
+  border-top: 5px solid var(--gold);
+}
+
+.health-module {
+  border-top: 5px solid var(--aqua);
+}
+
+.carbon-module {
+  border-top: 5px solid var(--rose);
+}
+
+.intelligence-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.intelligence-row article {
+  min-height: 130px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #f3f7f4;
+}
+
+.intelligence-row strong,
+.intelligence-row small {
+  color: var(--muted);
+}
+
+.intelligence-row span {
+  display: block;
+  margin: 10px 0 4px;
+  color: var(--forest);
+  font-size: 2.1rem;
+  font-weight: 900;
+}
+
+.progress-track.large {
+  height: 16px;
+}
+
+.scope-bars {
+  display: grid;
+  gap: 18px;
+}
+
+.scope-bars > div {
+  display: grid;
+  gap: 8px;
+}
+
+.scope-bars span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.scope-bars strong {
+  color: var(--forest);
+  font-size: 1.25rem;
+}
+
+.scope-one-fill {
+  width: 18%;
+  background: linear-gradient(90deg, var(--rose), var(--gold));
+}
+
+.scope-two-fill {
+  width: 12%;
+  background: linear-gradient(90deg, var(--aqua), var(--leaf));
+}
+
+.scope-three-fill {
+  width: 70%;
+  background: linear-gradient(90deg, var(--gold), var(--leaf));
+}
+
 .toast {
   position: fixed;
   right: 22px;
@@ -843,6 +971,8 @@ input[type="range"] {
   }
 
   .metrics-grid,
+  .module-grid,
+  .intelligence-row,
   .detail-grid,
   .pipeline-grid,
   .toolkit-grid {
@@ -881,6 +1011,8 @@ input[type="range"] {
   }
 
   .metrics-grid,
+  .module-grid,
+  .intelligence-row,
   .detail-grid,
   .assessment-form,
   .pipeline-grid,

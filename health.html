@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Business Health Intelligence | ESG Finance Ghana</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html" aria-label="ESG Finance Ghana home"><span class="brand-mark">EF</span><span><strong>ESG Finance</strong><small>Ghana SME Desk</small></span></a>
+        <nav class="nav-list" aria-label="Primary navigation">
+          <a href="index.html">Overview</a><a href="esg.html">ESG Companies</a><a href="savings.html">Saving Pot</a><a href="health.html" class="active" aria-current="page">Business Health</a><a href="carbon.html">Carbon Tracker</a>
+        </nav>
+        <div class="advisor-card"><span class="advisor-label">Health Focus</span><strong>Spot risk before lenders do.</strong><p>Cash runway, margin, debt cover, and compliance signals in one business health score.</p></div>
+      </aside>
+      <main>
+        <header class="topbar"><div><p class="eyebrow">Business health intelligence</p><h1>Financial strength, risk alerts, and advisor actions</h1></div></header>
+        <section class="metrics-grid">
+          <article><span>Health Grade</span><strong id="healthGrade">B+</strong><small id="healthStatus">Stable but watch margin</small></article>
+          <article><span>Cash Runway</span><strong id="runwayMonths">11m</strong><small>At current burn</small></article>
+          <article><span>Debt Cover</span><strong id="debtCover">1.7x</strong><small>Operating cashflow cover</small></article>
+          <article><span>Risk Alerts</span><strong id="riskAlerts">2</strong><small>Open advisor checks</small></article>
+        </section>
+        <div class="workspace-grid">
+          <section class="panel">
+            <div class="section-heading"><div><p class="eyebrow">Inputs</p><h2>Monthly business health</h2></div></div>
+            <form class="assessment-form" id="healthForm">
+              <label>Monthly revenue (GHS)<input type="number" id="monthlyRevenue" value="180000" min="0" step="1000" /></label>
+              <label>Monthly costs (GHS)<input type="number" id="monthlyCosts" value="128000" min="0" step="1000" /></label>
+              <label>Cash balance (GHS)<input type="number" id="cashBalance" value="570000" min="0" step="1000" /></label>
+              <label>Monthly debt payment (GHS)<input type="number" id="debtPayment" value="30000" min="0" step="1000" /></label>
+            </form>
+          </section>
+          <section class="panel">
+            <div class="section-heading"><div><p class="eyebrow">Advisor intelligence</p><h2>Recommended actions</h2></div></div>
+            <div class="checklist" id="healthAdvice"></div>
+          </section>
+        </div>
+        <section class="detail-grid">
+          <article class="detail-card"><h3>Cashflow quality</h3><p>Flags weak collections, thin buffers, and working-capital stress before loan applications.</p></article>
+          <article class="detail-card"><h3>Compliance hygiene</h3><p>Tracks tax reserves, licence renewals, payroll evidence, and finance document readiness.</p></article>
+          <article class="detail-card"><h3>Growth capacity</h3><p>Combines margin, debt cover, savings discipline, and ESG readiness into a finance signal.</p></article>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

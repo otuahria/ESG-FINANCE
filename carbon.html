@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carbon Tracker | ESG Finance Ghana</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html" aria-label="ESG Finance Ghana home"><span class="brand-mark">EF</span><span><strong>ESG Finance</strong><small>Ghana SME Desk</small></span></a>
+        <nav class="nav-list" aria-label="Primary navigation">
+          <a href="index.html">Overview</a><a href="esg.html">ESG Companies</a><a href="savings.html">Saving Pot</a><a href="health.html">Business Health</a><a href="carbon.html" class="active" aria-current="page">Carbon Tracker</a>
+        </nav>
+        <div class="advisor-card"><span class="advisor-label">Carbon Focus</span><strong>Track Scope 1 to Scope 3 emissions.</strong><p>Convert fuel, electricity, logistics, and purchased goods into an SME carbon baseline.</p></div>
+      </aside>
+      <main>
+        <header class="topbar"><div><p class="eyebrow">Carbon emission tracking</p><h1>Scope 1, Scope 2, and Scope 3 emissions dashboard</h1></div></header>
+        <section class="page-intro">
+          <div><p class="eyebrow">Monthly baseline</p><h2>Practical carbon accounting for SMEs.</h2><p>Enter common activity data to estimate emissions, identify hotspots, and prepare climate evidence for funders and supply-chain partners.</p></div>
+          <div class="summary-tile"><span>Total emissions</span><strong id="totalCarbon">48.6</strong><small>tCO2e this month</small></div>
+        </section>
+        <div class="workspace-grid">
+          <section class="panel">
+            <div class="section-heading"><div><p class="eyebrow">Activity data</p><h2>Carbon inputs</h2></div></div>
+            <form class="assessment-form" id="carbonForm">
+              <label>Scope 1 fuel litres<input type="number" id="scopeOneFuel" value="3200" min="0" step="10" /></label>
+              <label>Scope 2 electricity kWh<input type="number" id="scopeTwoPower" value="14500" min="0" step="100" /></label>
+              <label>Scope 3 logistics km<input type="number" id="scopeThreeLogistics" value="22000" min="0" step="100" /></label>
+              <label>Scope 3 purchased goods GHS<input type="number" id="scopeThreeGoods" value="180000" min="0" step="1000" /></label>
+            </form>
+          </section>
+          <section class="panel">
+            <div class="section-heading"><div><p class="eyebrow">Emissions result</p><h2>Scope breakdown</h2></div></div>
+            <div class="scope-bars">
+              <div><span>Scope 1</span><strong id="scopeOneValue">8.6 tCO2e</strong><div class="progress-track"><div class="progress-fill scope-one-fill"></div></div></div>
+              <div><span>Scope 2</span><strong id="scopeTwoValue">5.8 tCO2e</strong><div class="progress-track"><div class="progress-fill scope-two-fill"></div></div></div>
+              <div><span>Scope 3</span><strong id="scopeThreeValue">34.2 tCO2e</strong><div class="progress-track"><div class="progress-fill scope-three-fill"></div></div></div>
+            </div>
+          </section>
+        </div>
+        <section class="detail-grid">
+          <article class="detail-card"><h3>Scope 1</h3><p>Direct fuel from owned generators, vehicles, boilers, and production equipment.</p></article>
+          <article class="detail-card"><h3>Scope 2</h3><p>Purchased electricity from the grid, offices, cold rooms, production lines, and warehouses.</p></article>
+          <article class="detail-card"><h3>Scope 3</h3><p>Supplier goods, transport, distribution, waste, travel, and other value-chain activities.</p></article>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -66,6 +66,9 @@ const scoreContext = scoreCanvas ? scoreCanvas.getContext("2d") : null;
 const toast = document.querySelector("#toast");
 const reportDialog = document.querySelector("#reportDialog");
 const reportPreview = document.querySelector("#reportPreview");
+const savingsForm = document.querySelector("#savingsForm");
+const healthForm = document.querySelector("#healthForm");
+const carbonForm = document.querySelector("#carbonForm");
 let latestReport = "";
 
 function formatGhs(value) {
@@ -193,6 +196,93 @@ function renderPipeline() {
     .join("");
 }
 
+function updateSavingsPot() {
+  if (!savingsForm) return;
+
+  const target = Number(document.querySelector("#potTarget").value || 0);
+  const current = Number(document.querySelector("#potCurrent").value || 0);
+  const monthly = Number(document.querySelector("#potMonthly").value || 0);
+  const percent = target > 0 ? Math.min(100, Math.round((current / target) * 100)) : 0;
+  const remaining = Math.max(0, target - current);
+  const months = monthly > 0 ? Math.ceil(remaining / monthly) : 0;
+  const credits = 420 + Math.min(380, Math.round(percent * 3.2));
+
+  const setText = (selector, value) => {
+    const element = document.querySelector(selector);
+    if (element) element.textContent = value;
+  };
+
+  setText("#potPercent", `${percent}%`);
+  setText("#creditScore", credits);
+  setText("#potStatus", percent >= 85 ? "Almost funded" : percent >= 45 ? "On track" : "Needs discipline");
+  setText("#potAdvice", remaining === 0 ? "This pot is fully funded. Move the next surplus into another resilience goal." : `Keep this monthly contribution for ${months} months to reach the target.`);
+
+  const fill = document.querySelector("#potFill");
+  if (fill) fill.style.width = `${percent}%`;
+}
+
+function updateBusinessHealth() {
+  if (!healthForm) return;
+
+  const revenue = Number(document.querySelector("#monthlyRevenue").value || 0);
+  const costs = Number(document.querySelector("#monthlyCosts").value || 0);
+  const cash = Number(document.querySelector("#cashBalance").value || 0);
+  const debt = Number(document.querySelector("#debtPayment").value || 0);
+  const profit = revenue - costs;
+  const runway = profit >= 0 ? 24 : Math.max(0, Math.floor(cash / Math.abs(profit || 1)));
+  const margin = revenue > 0 ? profit / revenue : 0;
+  const cover = debt > 0 ? Math.max(0, profit / debt) : 9.9;
+  const alerts = [margin < 0.2, cover < 1.5, runway < 6].filter(Boolean).length;
+  const grade = margin >= 0.3 && cover >= 2 && runway >= 9 ? "A" : margin >= 0.18 && cover >= 1.25 && runway >= 6 ? "B+" : "C";
+
+  document.querySelector("#healthGrade").textContent = grade;
+  document.querySelector("#runwayMonths").textContent = `${Math.min(runway, 24)}m`;
+  document.querySelector("#debtCover").textContent = `${cover.toFixed(1)}x`;
+  document.querySelector("#riskAlerts").textContent = alerts;
+  document.querySelector("#healthStatus").textContent = grade === "A" ? "Ready for growth finance" : grade === "B+" ? "Stable but watch margin" : "Needs advisor attention";
+
+  const advice = [];
+  if (margin < 0.2) advice.push("Review pricing and direct costs to rebuild gross margin.");
+  if (cover < 1.5) advice.push("Delay new debt until operating cashflow improves.");
+  if (runway < 6) advice.push("Build an emergency saving pot before expansion spending.");
+  if (!advice.length) advice.push("Prepare a lender pack while the health profile is strong.");
+
+  document.querySelector("#healthAdvice").innerHTML = advice.map((item) => `<label><input type="checkbox" /> ${escapeHtml(item)}</label>`).join("");
+}
+
+function updateCarbonTracker() {
+  if (!carbonForm) return;
+
+  const fuelLitres = Number(document.querySelector("#scopeOneFuel").value || 0);
+  const powerKwh = Number(document.querySelector("#scopeTwoPower").value || 0);
+  const logisticsKm = Number(document.querySelector("#scopeThreeLogistics").value || 0);
+  const goodsSpend = Number(document.querySelector("#scopeThreeGoods").value || 0);
+
+  const scopeOne = fuelLitres * 2.68 / 1000;
+  const scopeTwo = powerKwh * 0.4 / 1000;
+  const scopeThree = logisticsKm * 0.62 / 1000 + goodsSpend * 0.000115;
+  const total = scopeOne + scopeTwo + scopeThree;
+
+  const setText = (selector, value) => {
+    const element = document.querySelector(selector);
+    if (element) element.textContent = value;
+  };
+
+  setText("#scopeOneValue", `${scopeOne.toFixed(1)} tCO2e`);
+  setText("#scopeTwoValue", `${scopeTwo.toFixed(1)} tCO2e`);
+  setText("#scopeThreeValue", `${scopeThree.toFixed(1)} tCO2e`);
+  setText("#totalCarbon", total.toFixed(1));
+
+  const setWidth = (selector, value) => {
+    const element = document.querySelector(selector);
+    if (element) element.style.width = total > 0 ? `${Math.max(4, Math.round((value / total) * 100))}%` : "0%";
+  };
+
+  setWidth(".scope-one-fill", scopeOne);
+  setWidth(".scope-two-fill", scopeTwo);
+  setWidth(".scope-three-fill", scopeThree);
+}
+
 function buildReport() {
   const score = document.querySelector("#scoreTitle") ? document.querySelector("#scoreTitle").textContent : "Not assessed";
   const activeProduct = document.querySelector(".segmented-control button.active")
@@ -228,6 +318,9 @@ ${document.querySelector("#recommendation") ? document.querySelector("#recommend
 }
 
 if (form) form.addEventListener("input", updateAssessment);
+if (savingsForm) savingsForm.addEventListener("input", updateSavingsPot);
+if (healthForm) healthForm.addEventListener("input", updateBusinessHealth);
+if (carbonForm) carbonForm.addEventListener("input", updateCarbonTracker);
 
 document.querySelectorAll(".segmented-control button").forEach((button) => {
   button.addEventListener("click", () => {
@@ -276,3 +369,6 @@ if (document.querySelector("#addClient")) document.querySelector("#addClient").a
 renderChecklist();
 renderPipeline();
 updateAssessment();
+updateSavingsPot();
+updateBusinessHealth();
+updateCarbonTracker();

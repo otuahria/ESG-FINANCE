@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saving Pot | ESG Finance Ghana</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html" aria-label="ESG Finance Ghana home"><span class="brand-mark">EF</span><span><strong>ESG Finance</strong><small>Ghana SME Desk</small></span></a>
+        <nav class="nav-list" aria-label="Primary navigation">
+          <a href="index.html">Overview</a><a href="esg.html">ESG Companies</a><a href="savings.html" class="active" aria-current="page">Saving Pot</a><a href="health.html">Business Health</a><a href="carbon.html">Carbon Tracker</a>
+        </nav>
+        <div class="advisor-card"><span class="advisor-label">Savings Focus</span><strong>Build financial discipline before borrowing.</strong><p>Goal pots and literacy credits help SMEs prepare for taxes, payroll, equipment, and emergencies.</p></div>
+      </aside>
+
+      <main>
+        <header class="topbar"><div><p class="eyebrow">Saving pot</p><h1>Revolut-style pots for SME financial literacy credits</h1></div></header>
+        <section class="page-intro">
+          <div><p class="eyebrow">Financial literacy credits</p><h2>Reward SMEs for learning and saving consistently.</h2><p>Each completed learning action earns credits. Credits unlock advisor reviews, lower-risk finance preparation, and better savings targets.</p></div>
+          <div class="summary-tile"><span>Literacy credits</span><strong id="creditScore">740</strong><small>Silver readiness tier</small></div>
+        </section>
+
+        <div class="workspace-grid">
+          <section class="panel">
+            <div class="section-heading"><div><p class="eyebrow">Pot planner</p><h2>Savings goal calculator</h2></div><span class="status-pill" id="potStatus">On track</span></div>
+            <form class="assessment-form" id="savingsForm">
+              <label>Pot name<select id="potName"><option>Tax Reserve</option><option>Equipment Upgrade</option><option>Payroll Buffer</option><option>Emergency Fund</option></select></label>
+              <label>Target amount (GHS)<input type="number" id="potTarget" value="120000" min="1000" step="1000" /></label>
+              <label>Current savings (GHS)<input type="number" id="potCurrent" value="42000" min="0" step="1000" /></label>
+              <label>Monthly contribution (GHS)<input type="number" id="potMonthly" value="8500" min="0" step="500" /></label>
+            </form>
+          </section>
+          <section class="panel score-panel">
+            <div class="section-heading compact"><div><p class="eyebrow">Pot progress</p><h2 id="potPercent">35%</h2></div></div>
+            <div class="progress-track large"><div class="progress-fill" id="potFill" style="width: 35%"></div></div>
+            <div class="recommendation" id="potAdvice">Keep this monthly contribution for 10 months to reach the target.</div>
+          </section>
+        </div>
+
+        <section class="toolkit-grid">
+          <article><span class="tool-icon">01</span><h3>Cashflow Basics</h3><p>Complete weekly lessons on revenue, costs, and working capital. Earn 120 credits.</p></article>
+          <article><span class="tool-icon">02</span><h3>Tax Discipline</h3><p>Set aside VAT, PAYE, and income tax reserves before spending. Earn 180 credits.</p></article>
+          <article><span class="tool-icon">03</span><h3>Loan Readiness</h3><p>Learn debt service cover, repayment planning, and bank statement hygiene. Earn 220 credits.</p></article>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
