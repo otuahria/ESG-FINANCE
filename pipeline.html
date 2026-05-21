@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Client Pipeline | ESG Finance Ghana</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html" aria-label="ESG Finance Ghana home"><span class="brand-mark">EF</span><span><strong>ESG Finance</strong><small>Ghana SME Desk</small></span></a>
+        <nav class="nav-list" aria-label="Primary navigation">
+          <a href="index.html">Overview</a>
+          <a href="assessment.html">Assessment</a>
+          <a href="finance.html">Finance Match</a>
+          <a href="pipeline.html" class="active" aria-current="page">Client Pipeline</a>
+          <a href="advisory.html">Advisory Toolkit</a>
+        </nav>
+        <div class="advisor-card"><span class="advisor-label">Pipeline Goal</span><strong>Move SMEs from intake to funding conversation.</strong><p>Track readiness, next actions, and finance stage across your consulting portfolio.</p></div>
+      </aside>
+
+      <main>
+        <header class="topbar"><div><p class="eyebrow">Client pipeline</p><h1>Consulting engagements and next actions</h1></div></header>
+
+        <section class="metrics-grid" aria-label="Pipeline metrics">
+          <article><span>Active SMEs</span><strong>42</strong><small>Across five regions</small></article>
+          <article><span>Finance Eligible</span><strong>18</strong><small>Above 70% readiness</small></article>
+          <article><span>Due This Week</span><strong>9</strong><small>Advisor follow-ups</small></article>
+          <article><span>Average Cycle</span><strong>31d</strong><small>Intake to funding pack</small></article>
+        </section>
+
+        <section class="pipeline-section">
+          <div class="section-heading"><div><p class="eyebrow">Portfolio</p><h2>SME readiness board</h2></div></div>
+          <div class="pipeline-grid" id="pipelineGrid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading"><div><p class="eyebrow">Engagement stages</p><h2>Advisor workflow</h2></div></div>
+          <div class="process-list">
+            <article><span>01</span><div><h3>Intake</h3><p>Confirm sector, region, finance need, and SME ownership details.</p></div><strong>2 days</strong></article>
+            <article><span>02</span><div><h3>Evidence Review</h3><p>Collect financial records, ESG documentation, licences, and site observations.</p></div><strong>7 days</strong></article>
+            <article><span>03</span><div><h3>Finance Pack</h3><p>Prepare lender memo, ESG gap plan, and use-of-funds schedule.</p></div><strong>14 days</strong></article>
+            <article><span>04</span><div><h3>Funder Outreach</h3><p>Match the SME with banks, grant programmes, or impact investors.</p></div><strong>8 days</strong></article>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
